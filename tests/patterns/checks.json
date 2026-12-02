@@ -1,0 +1,106 @@
+{
+  "tests": [
+    {
+      "name": "elf-header",
+      "pattern": "solutions/patterns/elf-header.hexpat",
+      "input": "labs/build/hello_O0",
+      "assertions": [
+        {"path": "data.e_type", "equals": 2},
+        {"path": "data.e_machine", "equals": 62},
+        {"path": "data.e_shnum", "gte": 20},
+        {"path": "data.e_shentsize", "equals": 64}
+      ]
+    },
+    {
+      "name": "cdb-v1",
+      "pattern": "solutions/patterns/cdb.hexpat",
+      "input": "src/assets/samples/cdb-v1.cdb",
+      "assertions": [
+        {"path": "data.magic", "equals": "CDB1"},
+        {"path": "data.version", "equals": 1},
+        {"path": "data.entries.0.name", "equals": "player"},
+        {"path": "data.entries.0.value", "equals": 100},
+        {"path": "data.entries.1.value", "equals": "campaign"},
+        {"path": "crc_ok", "equals": true}
+      ]
+    },
+    {
+      "name": "cdb-v2",
+      "pattern": "solutions/patterns/cdb.hexpat",
+      "input": "src/assets/samples/cdb-v2.cdb",
+      "assertions": [
+        {"path": "data.version", "equals": 2},
+        {"path": "data.entries.0.tags", "equals": 1},
+        {"path": "data.entries.2.value", "equals": [1, 2, 3, 4, 5]},
+        {"path": "data.entries.3.value", "equals": 3735928559},
+        {"path": "crc_ok", "equals": true}
+      ]
+    },
+    {
+      "name": "cdb-badcrc",
+      "pattern": "solutions/patterns/cdb.hexpat",
+      "input": "src/assets/samples/cdb-badcrc.cdb",
+      "assertions": [
+        {"path": "data.entries.0.value", "equals": 101},
+        {"path": "crc_ok", "equals": false}
+      ]
+    },
+    {
+      "name": "mystery",
+      "pattern": "solutions/patterns/mystery.hexpat",
+      "input": "src/assets/samples/mystery.bin",
+      "assertions": [
+        {"path": "data.width", "equals": 64},
+        {"path": "data.palette.1.r", "equals": 255},
+        {"path": "data.palette.1.g", "equals": 0},
+        {"path": "data.palette.1.b", "equals": 0},
+        {"path": "data.runs.3.length", "equals": 512},
+        {"path": "data.runs", "length": 4}
+      ]
+    },
+    {
+      "name": "png",
+      "pattern": "solutions/patterns/png.hexpat",
+      "input": "src/assets/samples/tiny.png",
+      "assertions": [
+        {"path": "data.chunks.0.type", "equals": "IHDR"},
+        {"path": "data.chunks.0.crc_ok", "equals": true},
+        {"path": "data.chunks.1.type", "equals": "IDAT"},
+        {"path": "data.iend.type", "equals": "IEND"}
+      ]
+    },
+    {
+      "name": "pe",
+      "pattern": "solutions/patterns/pe.hexpat",
+      "input": "src/assets/labs/pe_hello.exe",
+      "assertions": [
+        {"path": "data.coff.machine", "equals": 34404},
+        {"path": "data.coff.number_of_sections", "equals": 3},
+        {"path": "data.sections.0.name", "contains": ".text"},
+        {"path": "data.optional.address_of_entry_point", "equals": 4096},
+        {"path": "data.optional.image_base", "equals": 5368709120}
+      ]
+    },
+    {
+      "name": "frame",
+      "pattern": "solutions/patterns/frame.hexpat",
+      "input": "src/assets/samples/session-payloads.bin",
+      "assertions": [
+        {"path": "data.frames", "length": 5},
+        {"path": "data.frames.0.type", "equals": 1},
+        {"path": "data.frames.3.crc_ok", "equals": false},
+        {"path": "data.frames.4.type", "equals": 3}
+      ]
+    },
+    {
+      "name": "serialization",
+      "pattern": "solutions/patterns/serialization.hexpat",
+      "input": "src/assets/samples/serialization.bin",
+      "assertions": [
+        {"path": "data.magic", "equals": "SER1"},
+        {"path": "data.protobuf_len", "equals": 16},
+        {"path": "data.msgpack_len", "equals": 18}
+      ]
+    }
+  ]
+}

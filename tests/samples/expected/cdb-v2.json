@@ -1,0 +1,35 @@
+{
+  "crc": 2963565434,
+  "crc_ok": true,
+  "entries": [
+    {
+      "name": "player",
+      "tags": 1,
+      "type": 1,
+      "value": 250
+    },
+    {
+      "name": "mode",
+      "tags": 2,
+      "type": 2,
+      "value": "arena"
+    },
+    {
+      "name": "seed",
+      "tags": 0,
+      "type": 3,
+      "value": "0102030405"
+    },
+    {
+      "name": "checksum",
+      "tags": 4,
+      "type": 1,
+      "value": 3735928559
+    }
+  ],
+  "entry_count": 4,
+  "flags": 1,
+  "magic": "CDB1",
+  "timestamp": 1767225600,
+  "version": 2
+}

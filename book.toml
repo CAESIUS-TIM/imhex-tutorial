@@ -1,0 +1,17 @@
+[book]
+title = "Reverse Engineering with ImHex"
+authors = ["ImHex Course Contributors"]
+language = "en"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+default-theme = "navy"
+preferred-dark-theme = "navy"
+[output.html.playground]
+editable = true
+copyable = true
+line-numbers = false

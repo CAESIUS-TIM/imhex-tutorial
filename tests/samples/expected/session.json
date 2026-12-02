@@ -1,0 +1,56 @@
+{
+  "frames": [
+    {
+      "crc": 842964303,
+      "crc_ok": true,
+      "crc_stored": 842964303,
+      "flags": 0,
+      "length": 8,
+      "packet": 0,
+      "payload_hex": "010005696D686578",
+      "type": 1
+    },
+    {
+      "crc": 2571577737,
+      "crc_ok": true,
+      "crc_stored": 2571577737,
+      "flags": 0,
+      "length": 16,
+      "packet": 1,
+      "payload_hex": "0100000066697273742D7061636B6574",
+      "type": 2
+    },
+    {
+      "crc": 3653907964,
+      "crc_ok": true,
+      "crc_stored": 3653907964,
+      "flags": 0,
+      "length": 10,
+      "packet": 2,
+      "payload_hex": "020000007365636F6E64",
+      "type": 2
+    },
+    {
+      "crc": 1664488038,
+      "crc_ok": false,
+      "crc_stored": 1664488089,
+      "flags": 0,
+      "length": 11,
+      "packet": 3,
+      "payload_hex": "030000006261642D637263",
+      "type": 2
+    },
+    {
+      "crc": 2640255878,
+      "crc_ok": true,
+      "crc_stored": 2640255878,
+      "flags": 0,
+      "length": 2,
+      "packet": 4,
+      "payload_hex": "0000",
+      "type": 3
+    }
+  ],
+  "payload_bytes": 107,
+  "pcap_packets": 5
+}

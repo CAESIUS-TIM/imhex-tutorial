@@ -1,0 +1,49 @@
+{
+  "bpp": 8,
+  "flags": 1,
+  "height": 32,
+  "magic": "MYST",
+  "palette": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      255,
+      0,
+      0
+    ],
+    [
+      0,
+      255,
+      0
+    ],
+    [
+      0,
+      0,
+      255
+    ]
+  ],
+  "palette_count": 4,
+  "pixel_count": 2048,
+  "runs": [
+    {
+      "index": 0,
+      "length": 512
+    },
+    {
+      "index": 1,
+      "length": 512
+    },
+    {
+      "index": 2,
+      "length": 512
+    },
+    {
+      "index": 3,
+      "length": 512
+    }
+  ],
+  "width": 64
+}

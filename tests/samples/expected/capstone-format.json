@@ -1,0 +1,35 @@
+{
+  "crc": 3452279508,
+  "crc_ok": false,
+  "entries": [
+    {
+      "name": "alpha",
+      "tags": 1,
+      "type": 1,
+      "value": 7
+    },
+    {
+      "name": "label",
+      "tags": 2,
+      "type": 2,
+      "value": "capstone"
+    },
+    {
+      "name": "payload",
+      "tags": 0,
+      "type": 3,
+      "value": "0B30557A9FC4E90E33587DA2C7EC11365B80A5CAEF14395E83A8CDF2173C6186ABD0F51A3F6489AED3F81D42678CB1D6FB20456A8FB4D9FE23486D92B7DC0126"
+    },
+    {
+      "name": "ratio",
+      "tags": 4,
+      "type": 1,
+      "value": 305419896
+    }
+  ],
+  "entry_count": 4,
+  "flags": 0,
+  "magic": "CDB1",
+  "timestamp": 1767225600,
+  "version": 2
+}

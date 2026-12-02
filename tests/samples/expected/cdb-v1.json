@@ -1,0 +1,26 @@
+{
+  "crc": 680395736,
+  "crc_ok": true,
+  "entries": [
+    {
+      "name": "player",
+      "type": 1,
+      "value": 100
+    },
+    {
+      "name": "mode",
+      "type": 2,
+      "value": "campaign"
+    },
+    {
+      "name": "seed",
+      "type": 3,
+      "value": "DEADBEEF"
+    }
+  ],
+  "entry_count": 3,
+  "flags": 1,
+  "magic": "CDB1",
+  "timestamp": 1735689600,
+  "version": 1
+}

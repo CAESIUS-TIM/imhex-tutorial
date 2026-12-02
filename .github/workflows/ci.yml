@@ -1,0 +1,67 @@
+name: course
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  samples:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate fixtures twice and check determinism
+        run: |
+          python3 course-tools/gen_samples.py
+          python3 course-tools/gen_samples.py
+          git diff --exit-code
+      - name: Validate fixtures with the reference parsers
+        run: python3 course-tools/check_samples.py
+
+  book:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install mdBook
+        run: cargo install mdbook --version 0.4.52 --locked
+      - name: Build samples and labs
+        run: |
+          make samples
+          make labs
+      - name: Compile Rust snippets and build the book
+        run: |
+          mdbook test
+          mdbook build
+          python3 course-tools/link_check.py
+
+  patterns:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build and runtime dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc libgl1 libxkbcommon0 libwayland-client0
+      - name: Build samples and labs
+        run: |
+          make samples
+          make labs
+      - name: Fetch ImHex 1.38.1 AppImage
+        run: |
+          curl -L -o imhex.AppImage \
+            https://github.com/WerWolv/ImHex/releases/download/v1.38.1/imhex-1.38.1-x86_64.AppImage
+          chmod +x imhex.AppImage
+          ./imhex.AppImage --appimage-extract >/dev/null
+      - name: Run Pattern Language checks
+        run: |
+          IMHEX_BIN="$PWD/squashfs-root/AppRun" python3 course-tools/check_patterns.py
+          python3 course-tools/check_labs.py

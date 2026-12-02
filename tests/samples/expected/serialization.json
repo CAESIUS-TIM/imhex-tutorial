@@ -1,0 +1,29 @@
+{
+  "magic": "SER1",
+  "msgpack": {
+    "id": 7,
+    "name": "rev",
+    "ok": true
+  },
+  "msgpack_hex": "83A2696407A46E616D65A3726576A26F6BC3",
+  "msgpack_len": 18,
+  "protobuf_fields": [
+    {
+      "number": 1,
+      "value": 150,
+      "wire_type": 0
+    },
+    {
+      "number": 2,
+      "value": "imhex",
+      "wire_type": 2
+    },
+    {
+      "number": 3,
+      "value_hex": "DEADBEEF",
+      "wire_type": 2
+    }
+  ],
+  "protobuf_hex": "0896011205696D6865781A04DEADBEEF",
+  "protobuf_len": 16
+}

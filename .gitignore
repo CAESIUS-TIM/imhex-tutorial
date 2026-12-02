@@ -1,0 +1,6 @@
+book/
+labs/build/
+target/
+__pycache__/
+*.tmp
+.venv/

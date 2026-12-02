@@ -1,0 +1,24 @@
+{
+  "bit_depth": 8,
+  "chunks": [
+    {
+      "crc_ok": true,
+      "length": 13,
+      "type": "IHDR"
+    },
+    {
+      "crc_ok": true,
+      "length": 12,
+      "type": "IDAT"
+    },
+    {
+      "crc_ok": true,
+      "length": 0,
+      "type": "IEND"
+    }
+  ],
+  "color_type": 2,
+  "height": 1,
+  "signature": "89504E470D0A1A0A",
+  "width": 1
+}
